@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  <module_name_here>:
+    build: .
+    container_name: <module_name_here>
+    volumes:
+      # Mount local directories for data persistence
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+      # Mount environment file
+      - ./.env:/app/.env
+    environment:
+      - PYTHONPATH=/app
+      - GCS_BUCKET=${GCS_BUCKET:-}
+      - YOUTUBE_API_KEY_1=${YOUTUBE_API_KEY_1:-}
+      - YOUTUBE_API_KEY_2=${YOUTUBE_API_KEY_2:-}
+      - YOUTUBE_API_KEY_3=${YOUTUBE_API_KEY_3:-}
+    env_file:
+      - .env
+    working_dir: /app
+    # Keep container running for interactive use
+    tty: true
+    stdin_open: true
+    # Restart policy
+    restart: unless-stopped
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
